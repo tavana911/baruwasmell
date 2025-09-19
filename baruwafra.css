@@ -1,0 +1,258 @@
+/* General Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Georgia', serif;
+  line-height: 1.6;
+  color: purple;
+  background: white;
+}
+
+/* Header */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+/* Logo */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+.logo img {
+  height: 50px;
+  width: auto;
+  object-fit: contain;
+}
+
+/* Nav Menu */
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+}
+nav a {
+  text-decoration: none;
+  color: purple;
+  font-weight: 500;
+}
+nav a:hover {
+  color: purple;
+}
+
+/* Hamburger */
+#menu-toggle {
+  display: none;
+}
+.menu-icon {
+  display: none;
+  font-size: 2rem;
+  cursor: pointer;
+  color: purple;
+}
+
+#hero {
+  position: relative;
+  height: 90vh;
+  background: url("hero-bg.jpeg") center/cover no-repeat; /* rename your file */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 20px;
+}
+
+/* Purple overlay for readability */
+#hero::after {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(128, 0, 128, 0.4);
+}
+
+.hero-text {
+  position: relative;
+  z-index: 1;
+  color: #fff;
+}
+.hero-text h1 {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+.hero-text p {
+  margin-bottom: 1.5rem;
+  font-size: 1.2rem;
+}
+
+.btn {
+  background: purple;
+  padding: 0.8rem 1.5rem;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 30px;
+  transition: background 0.3s;
+}
+.btn:hover {
+  background: #5a0b5a;
+}
+
+/* Sections */
+section {
+  padding: 4rem 10%;
+  text-align: center;
+}
+h2 {
+  margin-bottom: 1.5rem;
+  font-size: 2rem;
+  color: purple;
+}
+
+/* Product Grid Layout */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  padding: 20px;
+}
+
+/* Product Card */
+.product-card {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  text-align: center;
+  padding: 15px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.product-card h3 {
+  font-size: 1.1rem;
+  margin: 8px 0;
+}
+
+.product-card p {
+  font-size: 1rem;
+  font-weight: bold;
+  color: #6b1a6b; /* purple accent */
+}
+
+/* Hover Effect */
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Tablet (≤1024px) */
+@media (max-width: 1024px) {
+  .product-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Mobile (≤768px) */
+@media (max-width: 768px) {
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+
+/* Testimonials */
+.testimonial {
+  background: #fff;
+  padding: 1.5rem;
+  margin: 1rem auto;
+  max-width: 600px;
+  border-left: 5px solid purple;
+  font-style: italic;
+  color: purple;
+}
+
+/* Contact */
+#contact a {
+  color: purple;
+  text-decoration: none;
+}
+#contact a:hover {
+  text-decoration: underline;
+  color: #b8860b;
+}
+
+/* Footer */
+footer {
+  background: purple;
+  color: #fff;
+  text-align: center;
+  padding: 1rem;
+}
+
+/* WhatsApp Button */
+.whatsapp-float {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 100;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: #25d366;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+  transition: transform 0.3s;
+}
+.whatsapp-float img {
+  width: 35px;
+  height: 35px;
+}
+.whatsapp-float:hover {
+  transform: scale(1.1);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  nav ul {
+    position: absolute;
+    top: 70px;
+    right: 0;
+    background: #fff;
+    flex-direction: column;
+    width: 200px;
+    gap: 0;
+    display: none;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  }
+  nav ul li {
+    border-bottom: 1px solid #eee;
+    text-align: left;
+    padding: 0.8rem 1rem;
+  }
+  #menu-toggle:checked + .menu-icon + nav ul {
+    display: flex;
+  }
+  .menu-icon {
+    display: block;
+  }
+}
