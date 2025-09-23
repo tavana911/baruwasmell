@@ -236,8 +236,8 @@ h2 {
   max-width: 600px;
   border-left: 5px solid purple;
   font-style: italic;
-  color: purple; */
-}
+  color: purple;
+} */
 
 /* Footer */
 footer {
@@ -277,7 +277,14 @@ footer {
     grid-template-columns: repeat(3, 1fr);
   }
 }
-
+.menu-icon {
+  display: block;
+  font-size: 2rem;
+  cursor: pointer;
+  color: purple;
+  margin-left: auto;  
+  margin-right: 0;    
+}
 /* Mobile (≤768px) */
 @media (max-width: 768px) {
   .product-grid {
@@ -288,6 +295,14 @@ footer {
     margin: 0 auto;
   }
 
+  .menu-icon {
+  display: block;
+  font-size: 2rem;
+  cursor: pointer;
+  color: purple;
+  margin-left: auto;   
+  margin-right: 0;     
+}
   .hero-text h1 {
     font-size: 2rem;
     line-height: 1.3;
